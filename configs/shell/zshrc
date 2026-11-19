@@ -5,6 +5,9 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# -U on the scalars too: `export PATH=...` bypasses the array's -U.
+typeset -U path PATH fpath FPATH
+
 # Theme (tinty) - rendered palettes live outside the repo; every hook below is optional.
 TINTY_ARTIFACTS="${XDG_DATA_HOME:-$HOME/.local/share}/tinted-theming/tinty/artifacts"
 
@@ -31,7 +34,7 @@ plugins=(
 
 # Homebrew Plugins
 if command -v brew >/dev/null 2>&1; then
-  _brew_prefix="$(brew --prefix)"
+  _brew_prefix="${HOMEBREW_PREFIX:-$(brew --prefix)}"
   [[ -r "${_brew_prefix}/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
     source "${_brew_prefix}/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
   fpath=("${_brew_prefix}/share/zsh-completions" $fpath)
@@ -40,13 +43,22 @@ fi
 # Docker CLI Completions
 [[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
 
-autoload -Uz compinit
-compinit
+# Lerd
+[[ -d "$HOME/.local/share/lerd/bin" ]] && export PATH="$HOME/.local/share/lerd/bin:$PATH"
+[[ -d "$HOME/.local/share/zsh/site-functions" ]] && fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
 
+# Runs compinit: fpath must be complete by here.
 source "$ZSH/oh-my-zsh.sh"
 
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 [[ ! -r "$TINTY_ARTIFACTS/p10k-build-file.zsh" ]] || source "$TINTY_ARTIFACTS/p10k-build-file.zsh"
+
+# NVM - Node Version Manager
+# Below the instant prompt so it doesn't delay it, and after Oh My Zsh because
+# bash_completion runs its own compinit if none is loaded.
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 
 if command -v vivid >/dev/null 2>&1; then
   if [[ -r "$TINTY_ARTIFACTS/vivid-themes-file.yml" ]]; then
@@ -63,9 +75,9 @@ export LG_CONFIG_FILE="$HOME/.config/lazygit/config.yml"
 # Theme: layer the theme engine's lazygit colors on top (comma-separated files merge)
 [[ -r "$TINTY_ARTIFACTS/lazygit-themes-file.yml" ]] && LG_CONFIG_FILE="$LG_CONFIG_FILE,$TINTY_ARTIFACTS/lazygit-themes-file.yml"
 
-if command -v brew >/dev/null 2>&1; then
-  [[ -r "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
-    source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+if [[ -n "${_brew_prefix:-}" ]]; then
+  [[ -r "${_brew_prefix}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
+    source "${_brew_prefix}/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
 
 for alias_file in ~/.config/aliases/*.sh; do
@@ -75,14 +87,11 @@ done
 # 1Password CLI Plugins
 [[ -r "$HOME/.config/op/plugins.sh" ]] && source "$HOME/.config/op/plugins.sh"
 
-# Lerd
-[[ -d "$HOME/.local/share/lerd/bin" ]] && export PATH="$HOME/.local/share/lerd/bin:$PATH"
-[[ -d "$HOME/.local/share/zsh/site-functions" ]] && fpath=("$HOME/.local/share/zsh/site-functions" $fpath)
-
-# Lerd
-export PATH="/Users/raven/.local/share/lerd/bin:$PATH"
-
-# Lerd Completions
-fpath=(/Users/raven/.local/share/zsh/site-functions $fpath)
-autoload -Uz compinit && compinit
+# pnpm
+export PNPM_HOME="$HOME/Library/pnpm"
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
 

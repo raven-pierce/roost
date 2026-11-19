@@ -8,15 +8,14 @@ alias cat="bat"
 alias top="btop"
 alias find="fd"
 alias grep="rg"
-alias z="zoxide"
 
 # ========================================
 # File and Directory Operations
 # ========================================
-alias ls="eza --color=always --grid --long --git --no-filesize --icons=always --no-time --no-user --no-permissions"
+alias ls="eza --color=auto --grid --long --git --no-filesize --icons=auto --no-time --no-user --no-permissions"
 alias ll="eza -la --icons --git"
 alias la="eza -a"
-alias lt="eza --tree --level=2 --long --icons --git --color=always"
+alias lt="eza --tree --level=2 --long --icons --git --color=auto"
 alias cp="cp -iv"
 alias mv="mv -iv"
 

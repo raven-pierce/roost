@@ -10,7 +10,7 @@ if [[ ! -f "$LARAVEL_MODE_FILE" ]]; then
 fi
 
 # Read current mode
-LARAVEL_MODE=$(cat "$LARAVEL_MODE_FILE")
+LARAVEL_MODE=$(<"$LARAVEL_MODE_FILE")
 
 # Function to get the current Laravel command prefix
 get_laravel_cmd() {
@@ -23,7 +23,7 @@ get_laravel_cmd() {
 
 # Function to toggle Laravel mode
 toggle_sail() {
-    local current_mode=$(cat "$LARAVEL_MODE_FILE")
+    local current_mode=$(<"$LARAVEL_MODE_FILE")
     if [[ "$current_mode" == "sail" ]]; then
         echo "php" > "$LARAVEL_MODE_FILE"
         echo "🔄 Laravel mode switched to: php artisan"
@@ -39,65 +39,73 @@ toggle_sail() {
 
 # Function to show current Laravel mode
 laravel_mode_status() {
-    local current_mode=$(cat "$LARAVEL_MODE_FILE")
+    local current_mode=$(<"$LARAVEL_MODE_FILE")
     echo "📋 Current Laravel mode: $current_mode artisan"
 }
 
 # Function to reload all Laravel aliases
 _reload_laravel_aliases() {
+    local cmd duster
+    cmd="$(get_laravel_cmd)"
+    if [[ "$LARAVEL_MODE" == "php" ]]; then
+        duster="vendor/bin/duster fix"
+    else
+        duster="${cmd% artisan} bin duster fix"
+    fi
+
     # Aliases using dynamic command
 alias sail='sh $([ -f sail ] && echo sail || echo vendor/bin/sail)'
-alias artisan="$(get_laravel_cmd)"
-alias tinker="$(get_laravel_cmd) tinker"
-alias duster="$(get_laravel_cmd | sed 's/artisan/bin/') duster fix"
+alias artisan="${cmd}"
+alias tinker="${cmd} tinker"
+alias duster="${duster}"
 
 # Development
-alias pas="$(get_laravel_cmd) serve"
-alias pats="$(get_laravel_cmd) test"
-alias pascw="$(get_laravel_cmd) schedule:work"
+alias pas="${cmd} serve"
+alias pats="${cmd} test"
+alias pascw="${cmd} schedule:work"
 
 # Database
-alias pam="$(get_laravel_cmd) migrate"
-alias pamf="$(get_laravel_cmd) migrate:fresh"
-alias pamfs="$(get_laravel_cmd) migrate:fresh --seed"
-alias pamr="$(get_laravel_cmd) migrate:rollback"
-alias pads="$(get_laravel_cmd) db:seed"
-alias padw="$(get_laravel_cmd) db:wipe"
-alias pamte="$(get_laravel_cmd) migrate --env=testing"
-alias pamtef="$(get_laravel_cmd) migrate:fresh --env=testing"
+alias pam="${cmd} migrate"
+alias pamf="${cmd} migrate:fresh"
+alias pamfs="${cmd} migrate:fresh --seed"
+alias pamr="${cmd} migrate:rollback"
+alias pads="${cmd} db:seed"
+alias padw="${cmd} db:wipe"
+alias pamte="${cmd} migrate --env=testing"
+alias pamtef="${cmd} migrate:fresh --env=testing"
 
 # Makers
-alias pamm="$(get_laravel_cmd) make:model"
-alias pammi="$(get_laravel_cmd) make:migration"
-alias pamc="$(get_laravel_cmd) make:controller"
-alias pams="$(get_laravel_cmd) make:seeder"
-alias pamt="$(get_laravel_cmd) make:test"
-alias pamfa="$(get_laravel_cmd) make:factory"
-alias pamp="$(get_laravel_cmd) make:policy"
-alias pame="$(get_laravel_cmd) make:event"
-alias pamj="$(get_laravel_cmd) make:job"
-alias paml="$(get_laravel_cmd) make:listener"
-alias pamn="$(get_laravel_cmd) make:notification"
-alias pampp="$(get_laravel_cmd) make:provider"
-alias pamcl="$(get_laravel_cmd) make:class"
-alias pamen="$(get_laravel_cmd) make:enum"
-alias pami="$(get_laravel_cmd) make:interface"
-alias pamtr="$(get_laravel_cmd) make:trait"
+alias pamm="${cmd} make:model"
+alias pammi="${cmd} make:migration"
+alias pamc="${cmd} make:controller"
+alias pams="${cmd} make:seeder"
+alias pamt="${cmd} make:test"
+alias pamfa="${cmd} make:factory"
+alias pamp="${cmd} make:policy"
+alias pame="${cmd} make:event"
+alias pamj="${cmd} make:job"
+alias paml="${cmd} make:listener"
+alias pamn="${cmd} make:notification"
+alias pampp="${cmd} make:provider"
+alias pamcl="${cmd} make:class"
+alias pamen="${cmd} make:enum"
+alias pami="${cmd} make:interface"
+alias pamtr="${cmd} make:trait"
 
 # Clears
-alias pacac="$(get_laravel_cmd) cache:clear"
-alias pacoc="$(get_laravel_cmd) config:clear"
-alias pavic="$(get_laravel_cmd) view:clear"
-alias paroc="$(get_laravel_cmd) route:clear"
-alias paopc="$(get_laravel_cmd) optimize:clear"
+alias pacac="${cmd} cache:clear"
+alias pacoc="${cmd} config:clear"
+alias pavic="${cmd} view:clear"
+alias paroc="${cmd} route:clear"
+alias paopc="${cmd} optimize:clear"
 
 # Queues
-alias paqf="$(get_laravel_cmd) queue:failed"
-alias paqft="$(get_laravel_cmd) queue:failed-table"
-alias paql="$(get_laravel_cmd) queue:listen"
-alias paqr="$(get_laravel_cmd) queue:retry"
-alias paqt="$(get_laravel_cmd) queue:table"
-alias paqw="$(get_laravel_cmd) queue:work"
+alias paqf="${cmd} queue:failed"
+alias paqft="${cmd} queue:failed-table"
+alias paql="${cmd} queue:listen"
+alias paqr="${cmd} queue:retry"
+alias paqt="${cmd} queue:table"
+alias paqw="${cmd} queue:work"
 }
 
 # Load aliases initially
