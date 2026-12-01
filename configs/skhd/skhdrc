@@ -7,8 +7,7 @@
 # ===============================================
 # APPLICATION SHORTCUTS
 # ===============================================
-rcmd - return : open -n -a "warp"
-# rcmd - return : open -n -a "ghostty"
+ctrl + alt - return : open -b com.superlogical.rex
 
 # ===============================================
 # SPACE/DESKTOP MANAGEMENT
