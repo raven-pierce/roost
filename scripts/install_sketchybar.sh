@@ -47,7 +47,7 @@ else
 fi
 
 if command_exists luarocks; then
-    if luarocks list 2>/dev/null | grep -q "lunajson"; then
+    if grep -q "lunajson" < <(luarocks list 2>/dev/null); then
         print_log -sec "sketchybar" -g "ok" "lunajson already installed"
     else
         print_log -sec "sketchybar" -info "Install" "Installing lunajson..."

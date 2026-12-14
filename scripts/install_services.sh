@@ -59,7 +59,7 @@ if [[ "${START_WM}" == "1" ]]; then
 
     print_log -sec "install-services" -info "Security" "Checking System Integrity Protection..."
     sip_status="$(csrutil status 2>/dev/null || true)"
-    if printf '%s' "${sip_status}" | grep -qi "enabled"; then
+    if grep -qi "enabled" <<<"${sip_status}"; then
         print_log -sec "install-services" -warn "SIP" "SIP is enabled — some yabai features may be limited"
     else
         print_log -sec "install-services" -g "SIP" "SIP appears disabled — full yabai feature set available"

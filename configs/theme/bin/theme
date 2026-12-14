@@ -59,7 +59,7 @@ family_of_scheme() {
 
 # appearance -> dark|light. macOS stores AppleInterfaceStyle=Dark only in dark mode.
 appearance() {
-    if defaults read -g AppleInterfaceStyle 2>/dev/null | grep -q Dark; then
+    if grep -q Dark < <(defaults read -g AppleInterfaceStyle 2>/dev/null); then
         printf 'dark\n'
     else
         printf 'light\n'
@@ -217,7 +217,7 @@ cmd_pin() {
         die "unknown app or group: ${name} (apps: $(item_names | tr '\n' ' ')groups: $(group_names | tr '\n' ' '))"
     case "${pin}" in
         dark | light) ;;
-        *) tinty list | grep -qx "${pin}" || die "unknown scheme: ${pin} (try: tinty list)" ;;
+        *) grep -qx "${pin}" < <(tinty list) || die "unknown scheme: ${pin} (try: tinty list)" ;;
     esac
 
     for app in ${apps}; do
@@ -277,7 +277,7 @@ cmd_set() {
         return 0
     fi
 
-    tinty list | grep -qx "${target}" || die "unknown family or scheme: ${target} (try: theme list, tinty list)"
+    grep -qx "${target}" < <(tinty list) || die "unknown family or scheme: ${target} (try: theme list, tinty list)"
     local fam
     fam="$(family_of_scheme "${target}")"
     [[ -n "${fam}" ]] && save_family "${fam}"

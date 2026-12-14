@@ -496,7 +496,7 @@ run_interactive() {
 
     # If the picker was dismissed with nothing chosen, don't march on to a
     # no-op "success" — say so and stop.
-    local total=$((flg_Packages + flg_Shell + flg_Configs + flg_WmConfigs + \
+    local total=$((flg_Packages + flg_Shell + flg_Configs + flg_WmConfigs +
         flg_WmServices + flg_SbarConfigs + flg_SbarService + flg_Macos + flg_Theme))
     if [[ "${total}" -eq 0 ]]; then
         print_log -warn "Nothing selected" "No features chosen — nothing to do"
