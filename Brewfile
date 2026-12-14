@@ -72,6 +72,7 @@ brew "fd" if cli
 brew "fzf" if cli
 brew "htop" if cli
 brew "ripgrep" if cli
+brew "starship" if cli
 brew "yazi" if cli
 brew "zoxide" if cli
 

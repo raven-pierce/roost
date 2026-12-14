@@ -59,7 +59,7 @@ COMPUTER_NAME="MyMac" ./scripts/install.sh --macos
 | `--brew-wm` / `--no-brew-wm`                 | Toggle yabai / skhd / borders group                                      |
 | `--brew-sketchybar` / `--no-brew-sketchybar` | Toggle SketchyBar, lua, luarocks, audio helpers                          |
 | `--brew-theme` / `--no-brew-theme`           | Toggle tinty + dark-notify group                                         |
-| `--shell`                                    | Oh My Zsh, Powerlevel10k, nvm, fzf plugin                                |
+| `--shell`                                    | Oh My Zsh, nvm, fzf plugin (Starship via Brewfile)                       |
 | `--configs`                                  | Base dotfiles — git / shell / editors (`install.conf.yaml`)              |
 | `--wm-configs`                               | Window-manager configs — yabai / skhd / borders (`install.wm.conf.yaml`) |
 | `--sketchybar-configs`                       | SketchyBar config (`install.sketchybar.conf.yaml`)                       |
@@ -109,7 +109,7 @@ The Brewfile is normal Homebrew Ruby. Groups are gated with `HOMEBREW_DOTFILES_B
 ## After Installation
 
 1. Restart the terminal or `source ~/.zshrc`
-2. Run `p10k configure` if you installed the shell stack
+2. Tweak the prompt in `configs/shell/starship.toml` (see https://starship.rs/config/)
 3. Log out/in after enabling window management; grant Accessibility if macOS asks
 4. Optional full yabai: disable SIP only if you accept the security tradeoff
 
@@ -149,7 +149,7 @@ theme rebuild                   # after editing configs/theme/tinty/templates/*
 
 Add a family by appending a tab-separated row to `configs/theme/tinty/families.tsv` (ids from `tinty list`). Add an app by dropping a Mustache template under `configs/theme/tinty/templates/<app>/templates/` plus an `[[items]]` entry in `configs/theme/tinty/config.toml`, then `theme rebuild && theme sync`. The item's `name` is the app name `theme pin` accepts.
 
-Pins keep one app on `dark`, `light`, or an exact scheme id whatever the rest does, and survive appearance changes. They live in the tracked `configs/theme/tinty/pins.tsv`, so they follow you to every machine. Apps: `fzf`, `tmux`, `delta`, `lazygit`, `yazi`, `vivid`, `warp`, `claude-code`, `sketchybar`, `borders`, `yabai`, `btop`, and `p10k`. Pinning `warp` also keeps tools that draw with the terminal's colors (bat, fastfetch, zsh highlighting) on that variant inside Warp. Apps with their own colors draw on Warp's background, so pin them along with Warp: the `terminal` group in `configs/theme/tinty/groups.tsv` covers `warp`, `claude-code`, `lazygit`, `yazi`, `vivid`, `p10k`, `delta`, `fzf`, `tmux`, and `btop`. Pins for `fzf`, `vivid`, `lazygit`, and `p10k` show up in new shells.
+Pins keep one app on `dark`, `light`, or an exact scheme id whatever the rest does, and survive appearance changes. They live in the tracked `configs/theme/tinty/pins.tsv`, so they follow you to every machine. Apps: `fzf`, `tmux`, `delta`, `lazygit`, `yazi`, `vivid`, `warp`, `claude-code`, `sketchybar`, `borders`, `yabai`, and `btop`. Pinning `warp` also keeps tools that draw with the terminal's colors (bat, fastfetch, zsh highlighting) on that variant inside Warp. Apps with their own colors draw on Warp's background, so pin them along with Warp: the `terminal` group in `configs/theme/tinty/groups.tsv` covers `warp`, `claude-code`, `lazygit`, `yazi`, `vivid`, `delta`, `fzf`, `tmux`, and `btop`. Pins for `fzf`, `vivid`, and `lazygit` show up in new shells.
 
 Rendered palettes live in `~/.local/share/tinted-theming/tinty/artifacts/`; configs read them with fallbacks, so the repo never changes on a switch. Warp reads `~/.warp/themes/tinty.yaml`: choose the `tinty` theme once in Settings > Appearance (set it for both modes under Sync with OS). Claude Code reads `~/.claude/themes/tinty.json`: run `/theme` once and pick Tinty, which Claude Code stores as `custom:tinty`. Both files are written only after the app has run once.
 

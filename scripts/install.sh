@@ -15,7 +15,7 @@ Usage: $0 [options]
 
 Components (select at least one, or use interactive mode on a TTY):
   --packages           Install from the Brewfile (see brew groups below)
-  --shell              Set up Oh My Zsh, Powerlevel10k, nvm
+  --shell              Set up Oh My Zsh, Starship, nvm
   --configs            Link base dotfiles (git / shell / editors) via Dotbot
   --wm-configs         Link window-manager configs (yabai / skhd / borders)
   --sketchybar-configs Link the SketchyBar config
@@ -273,7 +273,7 @@ picker_basic() {
         brew_apps=1
         flg_Packages=1
     fi
-    prompt_yes_no "Shell environment (Oh My Zsh / Powerlevel10k / nvm)" default_yes && flg_Shell=1
+    prompt_yes_no "Shell environment (Oh My Zsh / Starship / nvm)" default_yes && flg_Shell=1
     prompt_yes_no "Base dotfiles (git / shell / editors)" default_yes && flg_Configs=1
 
     if prompt_yes_no "Window management (yabai / skhd / borders)" default_no; then
@@ -314,7 +314,7 @@ gum_picker() {
     local -a features=(
         "CLI tools & fonts"
         "GUI apps"
-        "Shell environment (Oh My Zsh / Powerlevel10k / nvm)"
+        "Shell environment (Oh My Zsh / Starship / nvm)"
         "Base dotfiles (git / shell / editors)"
         "Window management (yabai + skhd + borders)"
         "SketchyBar (status bar)"
@@ -324,7 +324,7 @@ gum_picker() {
     local chosen
     chosen="$(printf '%s\n' "${features[@]}" | gum choose --no-limit --show-help \
         --header="What should roost set up? (pick any)" \
-        --selected="CLI tools & fonts,Shell environment (Oh My Zsh / Powerlevel10k / nvm),Base dotfiles (git / shell / editors)")" || chosen=""
+        --selected="CLI tools & fonts,Shell environment (Oh My Zsh / Starship / nvm),Base dotfiles (git / shell / editors)")" || chosen=""
 
     grep -q "^CLI tools" <<<"${chosen}" && {
         brew_cli=1
@@ -911,7 +911,6 @@ main() {
         {
             echo "# Next steps"
             echo "- Restart your terminal, or \`source ~/.zshrc\`"
-            [[ "${flg_Shell}" -eq 1 ]] && echo "- Run \`p10k configure\` to customize your prompt"
             [[ "${flg_WmServices}" -eq 1 || "${brew_wm}" -eq 1 ]] && echo "- Log out/in so window management picks up Accessibility permissions"
             [[ "${flg_Theme}" -eq 1 ]] && echo "- Warp: Settings > Appearance > pick the \`tinty\` theme; switch with \`theme set <family>\`"
             [[ "${flg_Theme}" -eq 1 ]] && echo "- Claude Code: run \`/theme\` and pick Tinty"
@@ -919,7 +918,6 @@ main() {
         } | gum format
     else
         print_log -info "Next" "Restart your terminal (or source ~/.zshrc)"
-        [[ "${flg_Shell}" -eq 1 ]] && print_log -info "Next" "Run 'p10k configure' to customize your prompt"
         [[ "${flg_WmServices}" -eq 1 || "${brew_wm}" -eq 1 ]] && print_log -info "Next" "Log out/in so window management picks up Accessibility permissions"
         [[ "${flg_Theme}" -eq 1 ]] && print_log -info "Next" "Warp: Settings > Appearance > pick the 'tinty' theme; switch with 'theme set <family>'"
         [[ "${flg_Theme}" -eq 1 ]] && print_log -info "Next" "Claude Code: run /theme and pick Tinty"

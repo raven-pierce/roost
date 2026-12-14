@@ -100,9 +100,3 @@ path = "~/.config/tinted-theming/tinty/templates/btop"
 themes-dir = "build"
 hook = "mkdir -p \"$HOME/.config/btop/themes\" && cp -f \"$TINTY_THEME_FILE_PATH\" \"$HOME/.config/btop/themes/tinty.theme\" && (pkill -USR2 -x btop || true)"
 supported-systems = ["base16"]
-
-[[items]]
-name = "p10k"
-path = "~/.config/tinted-theming/tinty/templates/p10k"
-themes-dir = "build"
-supported-systems = ["base16"]

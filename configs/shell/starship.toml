@@ -1,0 +1,4 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# Starship defaults remain untouched. Its colors are the terminal's ANSI palette,
+# so `theme set` already re-colors the prompt. Options: https://starship.rs/config/

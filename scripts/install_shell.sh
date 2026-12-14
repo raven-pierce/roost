@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shell environment: Oh My Zsh, Powerlevel10k, NVM, plugins.
+# Shell environment: Oh My Zsh, NVM, plugins (prompt: Starship, from the Brewfile).
 
 set -euo pipefail
 
@@ -11,7 +11,6 @@ enable_error_trap
 print_log -sec "install-shell" -info "Starting" "Shell environment installation"
 
 install_oh_my_zsh
-install_powerlevel10k
 install_nvm
 
 plugin_dir="${HOME}/.oh-my-zsh/custom/plugins"
@@ -44,4 +43,3 @@ else
 fi
 
 print_log -sec "install-shell" -g "Complete" "Shell environment installation completed"
-print_log -sec "install-shell" -info "P10k" "After configs are linked, run: p10k configure"

@@ -126,7 +126,7 @@ warp_settings() {
 
 @test "tinty items are named after the app they theme" {
     run sed -n 's/^name = "\(.*\)"$/\1/p' "${CONF}"
-    [ "${output}" = "$(printf '%s\n' fzf tmux delta lazygit yazi vivid warp claude-code sketchybar borders yabai btop p10k)" ]
+    [ "${output}" = "$(printf '%s\n' fzf tmux delta lazygit yazi vivid warp claude-code sketchybar borders yabai btop)" ]
 }
 
 @test "pins.tsv only pins known apps to dark, light, or a scheme id" {
@@ -139,7 +139,7 @@ warp_settings() {
 }
 
 @test "groups.tsv only groups known apps, and no group shadows an app" {
-    grep -qx "$(printf 'terminal\twarp,claude-code,lazygit,yazi,vivid,p10k,delta,fzf,tmux,btop')" configs/theme/tinty/groups.tsv
+    grep -qx "$(printf 'terminal\twarp,claude-code,lazygit,yazi,vivid,delta,fzf,tmux,btop')" configs/theme/tinty/groups.tsv
     while IFS=$'\t' read -r group apps; do
         case "${group}" in "" | \#*) continue ;; esac
         ! grep -qx "name = \"${group}\"" "${CONF}"
@@ -221,13 +221,12 @@ warp_settings() {
     ! grep -q 'syntect_theme' configs/yazi/flavor.fallback.toml
 }
 
-@test "zshrc wires fzf, vivid, lazygit, and p10k to tinty artifacts" {
+@test "zshrc wires fzf, vivid, and lazygit to tinty artifacts" {
     grep -q 'TINTY_ARTIFACTS=' configs/shell/zshrc
     grep -q 'fzf-sh-file.sh' configs/shell/zshrc
     grep -q 'FZF_COLOR_SCHEME=' configs/shell/zshrc
     grep -q 'vivid-themes-file.yml' configs/shell/zshrc
     grep -q 'lazygit-themes-file.yml' configs/shell/zshrc
-    grep -q 'p10k-build-file.zsh' configs/shell/zshrc
 }
 
 @test "delta picks up theme colors only when theming is set up" {

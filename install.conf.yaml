@@ -12,7 +12,7 @@
     # Shell
     ~/.zprofile: configs/shell/zprofile
     ~/.zshrc: configs/shell/zshrc
-    ~/.p10k.zsh: configs/shell/p10k.zsh
+    ~/.config/starship.toml: configs/shell/starship.toml
     ~/.config/aliases: configs/shell/aliases
 
     # Git

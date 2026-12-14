@@ -262,19 +262,6 @@ install_oh_my_zsh() {
     fi
 }
 
-install_powerlevel10k() {
-    local p10k_dir="${HOME}/.oh-my-zsh/custom/themes/powerlevel10k"
-
-    if [[ ! -d "${p10k_dir}" ]]; then
-        print_log -info "Powerlevel10k" "Installing Powerlevel10k..."
-        with_retry 3 run_spin "Cloning Powerlevel10k" \
-            git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${p10k_dir}"
-        print_log -g "Success" "Powerlevel10k installed"
-    else
-        print_log -y "Skip" "Powerlevel10k already installed"
-    fi
-}
-
 install_nvm() {
     if [[ ! -d "${HOME}/.nvm" ]]; then
         print_log -info "nvm" "Installing nvm (Node Version Manager)..."

@@ -1,3 +1,0 @@
-default:
-  filename: build/{{ scheme-system }}-{{ scheme-slug }}.zsh
-  supported-systems: [base16]
